@@ -1,0 +1,11 @@
+name: t
+on: workflow_dispatch
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hackerone-pr0/w117-ruleset-race@main
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: echo "CHECKOUT_HEAD=$(git rev-parse HEAD)"; grep -c W117-TAG-SHADOW-CANARY README.md || true
